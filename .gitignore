@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# reference repos cloned by scripts/build-references.ts
+.cache/
+
+# reports written when you run the tool on this folder or on GitHub repos
+docs/frontend-scorecard/
+scorecards/
+scorecard.md
+scorecard.pdf
+scorecard-card.png
+
+# local experiments (may contain private projects' reports)
+examples/
+_to_delete/
+tsup.config.bundled_*

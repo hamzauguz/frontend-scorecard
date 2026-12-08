@@ -1,0 +1,41 @@
+name: 🐛 Bug report
+description: Something doesn't work as expected (a crash, a wrong file, a broken PDF…)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this! If the score itself looks wrong, please use the "The score looks wrong" template instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: npx frontend-scorecard --pdf --lang de
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Terminal output
+      description: Run again with `DEBUG=1` in front of the command for a full error message. Remove anything private.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: frontend-scorecard version
+      description: Output of `npx frontend-scorecard --version`
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and Node.js version
+      placeholder: macOS 15, Node 22.11
+    validations:
+      required: true

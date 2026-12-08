@@ -1,0 +1,27 @@
+name: 🏆 Reference app suggestion
+description: Suggest a better app to compare against
+labels: [references]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reference apps must be real **applications** (not libraries or SDKs), with thousands of GitHub stars,
+        active in the last 3 months, TypeScript `strict` mode on, and a real test suite.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: Frontend folder(s)
+      placeholder: apps/web
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it a good reference?
+    validations:
+      required: true

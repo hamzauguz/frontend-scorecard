@@ -1,0 +1,37 @@
+name: 🎯 The score looks wrong
+description: A repo scores clearly too high or too low, or a metric counts something it shouldn't
+labels: [score-accuracy]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Score credibility is the most important thing in this project, so these reports are very welcome.
+        A public repo we can run ourselves helps the most.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: A public GitHub repo (and the app folder in a monorepo), or describe your private project.
+      placeholder: owner/repo --app apps/web
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Score you got
+      placeholder: 48/100, grade D
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why do you think it's wrong?
+      description: Which area or metric looks off, and what would you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: JSON output (optional)
+      description: Output of `npx frontend-scorecard <project> --json`. Remove anything private.
+      render: json

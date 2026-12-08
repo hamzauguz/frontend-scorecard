@@ -1,0 +1,33 @@
+name: 🌍 Translation
+description: Add a new report language, or improve the wording of an existing one
+labels: [i18n]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to do?
+      options:
+        - Add a new language
+        - Improve an existing translation
+        - Add or fix a README translation
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Italian (it)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For a fix, quote the current text and your suggestion.
+  - type: checkboxes
+    id: native
+    attributes:
+      label: About you
+      options:
+        - label: I'm a native or fluent speaker of this language
+        - label: I'd like to open the PR myself

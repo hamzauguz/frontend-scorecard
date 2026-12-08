@@ -1,0 +1,169 @@
+{
+  "id": "react-app",
+  "label": "React / Next.js application",
+  "version": 1,
+  "generatedAt": "2026-12-08T13:39:56.136Z",
+  "references": [
+    {
+      "name": "Twenty",
+      "repo": "twentyhq/twenty",
+      "description": "Open-source CRM",
+      "commit": "d8e461d20947e25e3364f2fcba8799af053b6105",
+      "paths": [
+        "packages/twenty-front"
+      ],
+      "stars": 61500,
+      "metrics": {
+        "sourceFiles": 10867,
+        "testFiles": 1936,
+        "kloc": 505.8,
+        "anyPerKloc": 0.21,
+        "tsSuppressPerKloc": 0.002,
+        "eslintDisablePerKloc": 0.012,
+        "testRatio": 0.178,
+        "componentFiles": 3562,
+        "largeComponentShare": 0.021,
+        "medianComponentLines": 58,
+        "tooling": {
+          "lint": true,
+          "format": true,
+          "gitHooks": false,
+          "ciTypecheck": true,
+          "strictTs": true,
+          "storybook": true
+        }
+      }
+    },
+    {
+      "name": "Formbricks",
+      "repo": "formbricks/formbricks",
+      "description": "Survey and experience management platform",
+      "commit": "046783fb42644811b3846abbb937d7a29bc4938f",
+      "paths": [
+        "apps/web"
+      ],
+      "stars": 13300,
+      "metrics": {
+        "sourceFiles": 4132,
+        "testFiles": 2356,
+        "kloc": 466.4,
+        "anyPerKloc": 0.075,
+        "tsSuppressPerKloc": 0.009,
+        "eslintDisablePerKloc": 0.309,
+        "testRatio": 0.57,
+        "componentFiles": 1314,
+        "largeComponentShare": 0.085,
+        "medianComponentLines": 73,
+        "tooling": {
+          "lint": true,
+          "format": true,
+          "gitHooks": true,
+          "ciTypecheck": true,
+          "strictTs": true,
+          "storybook": false
+        }
+      }
+    },
+    {
+      "name": "Cal.com",
+      "repo": "calcom/cal.com",
+      "description": "Scheduling infrastructure",
+      "commit": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+      "paths": [
+        "apps/web",
+        "packages/ui"
+      ],
+      "stars": 50200,
+      "metrics": {
+        "sourceFiles": 1003,
+        "testFiles": 188,
+        "kloc": 90.7,
+        "anyPerKloc": 0.254,
+        "tsSuppressPerKloc": 0.077,
+        "eslintDisablePerKloc": 0.992,
+        "testRatio": 0.187,
+        "componentFiles": 682,
+        "largeComponentShare": 0.072,
+        "medianComponentLines": 64,
+        "tooling": {
+          "lint": true,
+          "format": true,
+          "gitHooks": true,
+          "ciTypecheck": true,
+          "strictTs": true,
+          "storybook": false
+        }
+      }
+    },
+    {
+      "name": "OpenStatus",
+      "repo": "openstatusHQ/openstatus",
+      "description": "Uptime monitoring and status pages",
+      "commit": "ba75f3ffab4670ac7b09042a5820ff79ab166902",
+      "paths": [
+        "apps/dashboard",
+        "apps/web"
+      ],
+      "stars": 9200,
+      "metrics": {
+        "sourceFiles": 1034,
+        "testFiles": 85,
+        "kloc": 104.4,
+        "anyPerKloc": 0.067,
+        "tsSuppressPerKloc": 0.048,
+        "eslintDisablePerKloc": 0.019,
+        "testRatio": 0.082,
+        "componentFiles": 820,
+        "largeComponentShare": 0.06,
+        "medianComponentLines": 60.5,
+        "tooling": {
+          "lint": true,
+          "format": false,
+          "gitHooks": false,
+          "ciTypecheck": true,
+          "strictTs": true,
+          "storybook": false
+        }
+      }
+    },
+    {
+      "name": "Excalidraw",
+      "repo": "excalidraw/excalidraw",
+      "description": "Collaborative whiteboard",
+      "commit": "f50332d53b64180fa3907308a477120cf9559632",
+      "paths": [
+        "excalidraw-app",
+        "packages/excalidraw"
+      ],
+      "stars": 134500,
+      "metrics": {
+        "sourceFiles": 439,
+        "testFiles": 150,
+        "kloc": 96.7,
+        "anyPerKloc": 2.336,
+        "tsSuppressPerKloc": 0.145,
+        "eslintDisablePerKloc": 0.279,
+        "testRatio": 0.342,
+        "componentFiles": 230,
+        "largeComponentShare": 0.183,
+        "medianComponentLines": 79.5,
+        "tooling": {
+          "lint": true,
+          "format": true,
+          "gitHooks": true,
+          "ciTypecheck": true,
+          "strictTs": true,
+          "storybook": false
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "anyPerKloc": 0.21,
+    "tsSuppressPerKloc": 0.048,
+    "eslintDisablePerKloc": 0.279,
+    "testRatio": 0.187,
+    "largeComponentShare": 0.072,
+    "medianComponentLines": 64
+  }
+}
