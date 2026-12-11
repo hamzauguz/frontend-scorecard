@@ -19,7 +19,8 @@ import type { Metrics, ReferenceProfile, Scorecard, StackInfo } from "./types.js
  * Command design (kept deliberately small):
  *   frontend-scorecard [project]    project = folder | GitHub URL | owner/repo
  *   --pdf, --card, -l/--lang, -o/--out <dir>, --json    everyday options
- *   --challenge [@a,@b,@c]                              competitive portrait card + ready-to-post text
+ *   --challenge [@a,@b,@c]                              competitive square card + ready-to-post text
+ *   --hide-name                                         keep the project name off the challenge card
  *   --app, --no-animation, --force                       occasional options
  * Markdown is always saved (except with --json); --pdf / --card add a PDF / PNG next to it.
  * In an interactive terminal the user is asked once whether they want the PDF or the card too.
@@ -30,6 +31,8 @@ interface Options {
   card: boolean;
   /** true, or the nominees ("@ali,@ayse"). */
   challenge?: boolean | string;
+  /** --hide-name: keep the project name off the challenge card (work projects). */
+  hideName: boolean;
   lang?: string;
   out?: string;
   json: boolean;
@@ -80,12 +83,12 @@ async function save(t: Messages, outDir: string, report: Report, kinds: { md?: b
 }
 
 /** --challenge: the portrait card, the ready-to-post text and links that open X / LinkedIn with it filled in. */
-async function challenge(t: Messages, outDir: string, report: Report, nomineesArg: string | undefined): Promise<void> {
+async function challenge(t: Messages, outDir: string, report: Report, nomineesArg: string | undefined, hideName: boolean): Promise<void> {
   const { buildChallenge, parseNominees, readPrevious, renderChallenge, shareLinks } = await import("./report/challenge.js");
   await mkdir(outDir, { recursive: true });
   const { loadPool } = await import("./score/profile.js");
   const ch = buildChallenge(report.card, report.profile, report.projectName, parseNominees(nomineesArg), await readPrevious(outDir), await loadPool());
-  const { png, txt, text } = await renderChallenge(report.card, report.metrics, ch, report.projectName, outDir, t, report.profile);
+  const { png, txt, text } = await renderChallenge(report.card, report.metrics, ch, hideName ? null : report.projectName, outDir, t, report.profile);
   const rel = (f: string) => path.relative(process.cwd(), f) || f;
   for (const file of [png, txt]) console.log(`  ${pc.green("→")} ${t.cli.saved} ${pc.bold(rel(file))}`);
   const links = shareLinks(text);
@@ -170,7 +173,7 @@ async function run(projectArg: string | undefined, opts: Options): Promise<numbe
     await save(t, outDir, report, { md: true, pdf: opts.pdf, card: opts.card });
     if (repo && repo.otherApps.length) console.log(pc.dim(`\n  ${t.cli.otherApps(repo.otherApps.slice(0, 4).join(", "))}`));
 
-    if (opts.challenge) await challenge(t, outDir, report, typeof opts.challenge === "string" ? opts.challenge : undefined);
+    if (opts.challenge) await challenge(t, outDir, report, typeof opts.challenge === "string" ? opts.challenge : undefined, opts.hideName);
 
     // With --challenge the user already picked what to share: no extra question, no tip.
     if (opts.challenge) {
@@ -202,6 +205,7 @@ const program = new Command()
   .option("--pdf", "", false)
   .option("--card", "", false)
   .option("--challenge [nominees]")
+  .option("--hide-name", "", false)
   .option("-l, --lang <code>")
   .option("-o, --out <dir>")
   .option("--json", "", false)

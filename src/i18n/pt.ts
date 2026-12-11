@@ -284,6 +284,7 @@ export const pt: Messages = {
     --card             salvar também um card de imagem (PNG) para redes sociais
     --challenge [@a,@b,@c]
                        card competitivo + texto pronto para postar; indique até 3 pessoas
+    --hide-name        não mostrar o nome do projeto no card do desafio (projetos de trabalho)
     -l, --lang <code>  idioma do relatório: ${langs} (padrão: en)
     -o, --out <pasta>  onde salvar os relatórios
                        (padrão: <projeto>/docs/frontend-scorecard, ou ./scorecards/<repo> para GitHub)
@@ -300,7 +301,7 @@ export const pt: Messages = {
     npx frontend-scorecard
     npx frontend-scorecard --pdf --lang pt
     npx frontend-scorecard --card
-    npx frontend-scorecard --challenge @ali,@ayse,@mehmet
+    npx frontend-scorecard --challenge @ali,@ayse,@mehmet --hide-name
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf

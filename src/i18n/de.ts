@@ -283,6 +283,7 @@ export const de: Messages = {
     --card             zusätzlich eine Bildkarte (PNG) für Social Media speichern
     --challenge [@a,@b,@c]
                        Wettbewerbskarte + fertiger Post-Text; bis zu 3 Personen nominieren
+    --hide-name        Projektnamen auf der Challenge-Karte weglassen (für Arbeitsprojekte)
     -l, --lang <code>  Sprache des Berichts: ${langs} (Standard: en)
     -o, --out <ordner> wo die Berichte gespeichert werden
                        (Standard: <projekt>/docs/frontend-scorecard, bei GitHub ./scorecards/<repo>)
@@ -299,7 +300,7 @@ export const de: Messages = {
     npx frontend-scorecard
     npx frontend-scorecard --pdf --lang de
     npx frontend-scorecard --card
-    npx frontend-scorecard --challenge @ali,@ayse,@mehmet
+    npx frontend-scorecard --challenge @ali,@ayse,@mehmet --hide-name
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf

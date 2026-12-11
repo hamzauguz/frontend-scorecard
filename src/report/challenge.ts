@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Messages } from "../i18n/index.js";
+import { numbers } from "../i18n/types.js";
 import { dimensionScores, overallScore } from "../score/index.js";
 import { type ScorePool, percentileOf } from "../score/profile.js";
 import type { DimensionId, DimensionScore, FixId, Metrics, ReferenceProfile, Scorecard } from "../types.js";
@@ -165,7 +166,9 @@ export function persona(ch: Challenge, t: Messages): string {
   return ch.strongest.score >= 60 ? t.challenge.persona[ch.strongest.id as DimensionId] : t.challenge.personaRising;
 }
 
-export function challengeSvg(card: Scorecard, metrics: Metrics, ch: Challenge, projectName: string, t: Messages, profile: ReferenceProfile): string {
+/** `projectName` is null with --hide-name: the card then shows the project's size instead of its name. */
+export function challengeSvg(card: Scorecard, metrics: Metrics, ch: Challenge, projectName: string | null, t: Messages, profile: ReferenceProfile): string {
+  const { num } = numbers(t.locale);
   const W = CHALLENGE.width;
   const H = CHALLENGE.height;
   const cx = W / 2;
@@ -202,7 +205,11 @@ export function challengeSvg(card: Scorecard, metrics: Metrics, ch: Challenge, p
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
 
   <text x="${cx}" y="92" font-size="21" font-weight="800" fill="${C.soft}" letter-spacing="5" text-anchor="middle">${esc(t.challenge.header)}</text>
-  <text x="${cx}" y="150" font-size="40" font-weight="800" fill="${C.white}" text-anchor="middle">${esc(truncate(projectName, 38))}</text>
+  ${
+    projectName === null
+      ? `<text x="${cx}" y="148" font-size="32" font-weight="700" fill="${C.soft}" text-anchor="middle">${esc(t.card.summary(metrics.sourceFiles, num(metrics.kloc, 1)))}</text>`
+      : `<text x="${cx}" y="150" font-size="40" font-weight="800" fill="${C.white}" text-anchor="middle">${esc(truncate(projectName, 38))}</text>`
+  }
 
   <circle cx="${cx}" cy="${ring.cy}" r="${ring.r}" fill="none" stroke="${C.white}" stroke-opacity="0.12" stroke-width="34"/>
   ${card.overall > 0 ? `<path d="${arc(cx, ring.cy, ring.r, end)}" fill="none" stroke="${scoreColor(card.overall)}" stroke-width="34" stroke-linecap="round"/>` : ""}
@@ -257,7 +264,7 @@ export async function renderChallenge(
   card: Scorecard,
   metrics: Metrics,
   ch: Challenge,
-  projectName: string,
+  projectName: string | null,
   outDir: string,
   t: Messages,
   profile: ReferenceProfile,

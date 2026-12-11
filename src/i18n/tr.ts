@@ -283,6 +283,7 @@ export const tr: Messages = {
     --card             sosyal medya için bir görsel kart (PNG) da kaydet
     --challenge [@a,@b,@c]
                        rekabetçi kart + paylaşıma hazır metin; en fazla 3 kişiyi aday göster
+    --hide-name        challenge kartında proje adını gösterme (iş projeleri için)
     -l, --lang <kod>   rapor dili: ${langs} (varsayılan: en)
     -o, --out <klasör> raporların kaydedileceği yer
                        (varsayılan: <proje>/docs/frontend-scorecard, GitHub için ./scorecards/<repo>)
@@ -299,7 +300,7 @@ export const tr: Messages = {
     npx frontend-scorecard
     npx frontend-scorecard --pdf --lang tr
     npx frontend-scorecard --card
-    npx frontend-scorecard --challenge @ali,@ayse,@mehmet --lang tr
+    npx frontend-scorecard --challenge @ali,@ayse,@mehmet --hide-name --lang tr
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf

@@ -199,6 +199,20 @@ describe("challenge", () => {
     expect([at(1), at(25), at(26), at(43)]).toEqual([1, 25, null, null]);
   });
 
+  test("--hide-name keeps the project name off the card", async () => {
+    const { buildChallenge, challengeSvg } = await import("../src/report/challenge.js");
+    const { scoreProject } = await import("../src/score/index.js");
+    const { loadProfile } = await import("../src/score/profile.js");
+    const { messages } = await import("../src/i18n/index.js");
+    const profile = await loadProfile("react-app");
+    const ref = profile.references[0]!;
+    const empty = { any: [], tsSuppress: [], eslintDisable: [], largeComponents: [] };
+    const card = scoreProject(ref.metrics, empty, profile);
+    const ch = buildChallenge(card, profile, "secret-work-app", [], null, null);
+    expect(challengeSvg(card, ref.metrics, ch, "secret-work-app", messages("en"), profile)).toContain("secret-work-app");
+    expect(challengeSvg(card, ref.metrics, ch, null, messages("en"), profile)).not.toContain("secret-work-app");
+  });
+
   test("the pool size is shown rounded down", async () => {
     const { poolLabel } = await import("../src/report/challenge.js");
     expect([119, 100, 250, 87].map(poolLabel)).toEqual(["100+", "100+", "200+", "87"]);

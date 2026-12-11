@@ -283,6 +283,7 @@ export const en: Messages = {
     --card             also save an image card (PNG) for social media
     --challenge [@a,@b,@c]
                        competitive card + ready-to-post text; nominate up to 3 people
+    --hide-name        leave the project name off the challenge card (for work projects)
     -l, --lang <code>  report language: ${langs} (default: en)
     -o, --out <dir>    where to save reports
                        (default: <project>/docs/frontend-scorecard, or ./scorecards/<repo> for GitHub)
@@ -299,7 +300,7 @@ export const en: Messages = {
     npx frontend-scorecard
     npx frontend-scorecard --pdf --lang tr
     npx frontend-scorecard --card
-    npx frontend-scorecard --challenge @ali,@ayse,@mehmet
+    npx frontend-scorecard --challenge @ali,@ayse,@mehmet --hide-name
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf
