@@ -123,8 +123,11 @@ export function buildChallenge(
   };
 }
 
-/** Like "top 1%" in a year-in-review, the percentage leads only when it is something to brag about. */
-export const BRAG_LIMIT = 50;
+/**
+ * Like "top 1%" in a year-in-review, the percentage shows only when it is something to brag about:
+ * the top quarter. "Top 43%" reads as average, so below this line the card shows the score alone.
+ */
+export const BRAG_LIMIT = 25;
 
 export function brag(ch: Challenge): number | null {
   return ch.percentile && ch.percentile.top <= BRAG_LIMIT ? ch.percentile.top : null;
@@ -169,7 +172,7 @@ export function challengeSvg(card: Scorecard, metrics: Metrics, ch: Challenge, p
   const ring = { cy: 405, r: 180 };
   const end = Math.min(359.9, (card.overall / 100) * 360);
 
-  // One line of context, never two frames at once: "TOP 43%" when it is something to brag about,
+  // One line of context, never two frames at once: "TOP 18%" when it is something to brag about,
   // otherwise what the score is measured against.
   const top = brag(ch);
   const context = top !== null && ch.percentile ? t.challenge.rankLine(top, poolLabel(ch.percentile.count)) : t.card.footer(profile.references.length);

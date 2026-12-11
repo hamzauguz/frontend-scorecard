@@ -193,6 +193,12 @@ describe("challenge", () => {
     expect(percentileOf(10, pool)).toBe(0);
   });
 
+  test("the percentage shows only in the top quarter", async () => {
+    const { brag } = await import("../src/report/challenge.js");
+    const at = (top: number) => brag({ percentile: { pct: 100 - top, top, count: 119 } } as Parameters<typeof brag>[0]);
+    expect([at(1), at(25), at(26), at(43)]).toEqual([1, 25, null, null]);
+  });
+
   test("the pool size is shown rounded down", async () => {
     const { poolLabel } = await import("../src/report/challenge.js");
     expect([119, 100, 250, 87].map(poolLabel)).toEqual(["100+", "100+", "200+", "87"]);
