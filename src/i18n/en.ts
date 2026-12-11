@@ -230,6 +230,36 @@ export const en: Messages = {
     summary: (files, kloc) => `${int(files)} files · ${kloc}k lines`,
   },
 
+  challenge: {
+    header: "FRONTEND SCORECARD",
+    persona: {
+      typeSafety: "Type Safety Purist",
+      testing: "Test Champion",
+      componentSize: "Component Minimalist",
+      lintDiscipline: "Lint Perfectionist",
+      tooling: "Tooling Pro",
+    },
+    personaRising: "Rising Challenger",
+    rankLine: (top, count) => `TOP ${top}% of ${count} scored popular open-source frontend projects`,
+    potential: (score, fixes) => `Target: ${score} / 100 with ${fixes} ${fixes === 1 ? "fix" : "fixes"}`,
+    nothingLeft: "Nothing left to fix",
+    cta: "What's your score?",
+    delta: (diff, from, to) => `${diff > 0 ? "+" : ""}${diff} since last run (${from} → ${to})`,
+    shareText: (p) =>
+      [
+        `My frontend scorecard: ${p.score}/100${p.top !== null ? ` · TOP ${p.top}% of ${p.count} scored popular open-source frontend projects` : " vs. the 5 best open-source frontend apps"} #FrontendScorecard`,
+        `${p.persona}.${p.quickWin ? ` Quickest win: ${p.quickWin.title} (+${p.quickWin.gain}). Target: ${p.potential}/100.` : " Nothing left to fix."}`,
+        "",
+        p.nominees.length ? `${p.nominees.join(" ")} what's your score? 48 hours to beat mine.` : "What's your score? 48 hours to beat mine.",
+        "npx frontend-scorecard --challenge",
+      ].join("\n"),
+    shareTitle: "Ready to post:",
+    shareX: "Post on X:",
+    shareLinkedIn: "Post on LinkedIn:",
+    attach: (file) => `Attach the image yourself: ${file}`,
+    linkTip: "Tip: keep links out of the post (X and LinkedIn show those posts to fewer people). Put the GitHub link in a reply.",
+  },
+
   ask: {
     question: "Want a report to share?",
     pdf: "PDF report",
@@ -251,6 +281,9 @@ export const en: Messages = {
   Options
     --pdf              also save a PDF report you can share
     --card             also save an image card (PNG) for social media
+    --challenge [@a,@b,@c]
+                       competitive card + ready-to-post text; nominate up to 3 people
+    --hide-name        leave the project name off the challenge card (for work projects)
     -l, --lang <code>  report language: ${langs} (default: en)
     -o, --out <dir>    where to save reports
                        (default: <project>/docs/frontend-scorecard, or ./scorecards/<repo> for GitHub)
@@ -267,6 +300,7 @@ export const en: Messages = {
     npx frontend-scorecard
     npx frontend-scorecard --pdf --lang tr
     npx frontend-scorecard --card
+    npx frontend-scorecard --challenge @ali,@ayse,@mehmet --hide-name
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf
