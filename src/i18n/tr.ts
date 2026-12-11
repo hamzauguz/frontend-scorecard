@@ -230,6 +230,36 @@ export const tr: Messages = {
     summary: (files, kloc) => `${int(files)} dosya · ${kloc} bin satır`,
   },
 
+  challenge: {
+    header: "FRONTEND SKORU",
+    persona: {
+      typeSafety: "Tip Güvenliği Ustası",
+      testing: "Test Şampiyonu",
+      componentSize: "Bileşen Minimalisti",
+      lintDiscipline: "Lint Mükemmeliyetçisi",
+      tooling: "Araç Ustası",
+    },
+    personaRising: "Yükselen Rakip",
+    rankLine: (top, count) => `Puanlanan ${count} popüler açık kaynak frontend projesi arasında ilk %${top}`,
+    potential: (score, fixes) => `Hedef: ${score} / 100 · ${fixes} düzeltmeyle`,
+    nothingLeft: "Düzeltilecek bir şey kalmadı",
+    cta: "Sen kaç alırsın?",
+    delta: (diff, from, to) => `${diff > 0 ? "+" : ""}${diff} son ölçümden beri (${from} → ${to})`,
+    shareText: (p) =>
+      [
+        `Frontend skorum: ${p.score}/100${p.top !== null ? ` · puanlanan ${p.count} popüler açık kaynak frontend projesi arasında ilk %${p.top}` : " · en iyi 5 açık kaynak uygulamayla karşılaştırıldı"} #FrontendScorecard`,
+        `${p.persona}.${p.quickWin ? ` En hızlı kazancım: ${p.quickWin.title} (+${p.quickWin.gain} puan). Hedefim: ${p.potential}/100.` : " Düzeltilecek bir şey kalmadı."}`,
+        "",
+        p.nominees.length ? `${p.nominees.join(" ")} sen kaç alırsın? Puanımı geçmek için 48 saatin var.` : "Sen kaç alırsın? Puanımı geçmek için 48 saatin var.",
+        "npx frontend-scorecard --challenge",
+      ].join("\n"),
+    shareTitle: "Paylaşıma hazır metin:",
+    shareX: "X'te paylaş:",
+    shareLinkedIn: "LinkedIn'de paylaş:",
+    attach: (file) => `Görseli kendin ekle: ${file}`,
+    linkTip: "İpucu: linki gönderiye koyma (X ve LinkedIn linkli gönderileri daha az kişiye gösteriyor). GitHub linkini bir cevaba/yoruma ekle.",
+  },
+
   ask: {
     question: "Paylaşmak için bir rapor ister misin?",
     pdf: "PDF rapor",
@@ -251,6 +281,8 @@ export const tr: Messages = {
   Seçenekler
     --pdf              paylaşılabilir bir PDF rapor da kaydet
     --card             sosyal medya için bir görsel kart (PNG) da kaydet
+    --challenge [@a,@b,@c]
+                       rekabetçi kart + paylaşıma hazır metin; en fazla 3 kişiyi aday göster
     -l, --lang <kod>   rapor dili: ${langs} (varsayılan: en)
     -o, --out <klasör> raporların kaydedileceği yer
                        (varsayılan: <proje>/docs/frontend-scorecard, GitHub için ./scorecards/<repo>)
@@ -267,6 +299,7 @@ export const tr: Messages = {
     npx frontend-scorecard
     npx frontend-scorecard --pdf --lang tr
     npx frontend-scorecard --card
+    npx frontend-scorecard --challenge @ali,@ayse,@mehmet --lang tr
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf

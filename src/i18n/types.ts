@@ -131,6 +131,42 @@ export interface Messages {
     summary: (files: number, kloc: string) => string;
   };
 
+  /** The --challenge card (1080×1080) and the ready-to-post text. */
+  challenge: {
+    header: string;
+    /** Label from the project's strongest area (share text only). */
+    persona: Record<DimensionId, string>;
+    /** Used when even the strongest area scores below 60. */
+    personaRising: string;
+    /** Under the score: "TOP 43% of 100+ scored open-source frontend projects". `count` is already rounded, e.g. "100+". */
+    rankLine: (top: number, count: string) => string;
+    /** "Target: 89 / 100 with 3 fixes": the score the suggested fixes lead to. */
+    potential: (score: number, fixes: number) => string;
+    /** Shown instead when nothing is left to fix. */
+    nothingLeft: string;
+    /** The question that ends the card. */
+    cta: string;
+    delta: (diff: number, from: number, to: number) => string;
+    shareText: (p: {
+      score: number;
+      grade: string;
+      persona: string;
+      /** "Top n%" among `count` projects, or null when not in the top half or without a pool. */
+      top: number | null;
+      /** Rounded pool size, e.g. "100+". */
+      count: string;
+      quickWin: { title: string; gain: number } | null;
+      potential: number;
+      fixes: number;
+      nominees: string[];
+    }) => string;
+    shareTitle: string;
+    shareX: string;
+    shareLinkedIn: string;
+    attach: (file: string) => string;
+    linkTip: string;
+  };
+
   /** The question asked after the result in an interactive terminal. */
   ask: {
     question: string;

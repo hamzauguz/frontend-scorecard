@@ -231,6 +231,36 @@ export const pt: Messages = {
     summary: (files, kloc) => `${int(files)} arquivos · ${kloc} mil linhas`,
   },
 
+  challenge: {
+    header: "FRONTEND SCORECARD",
+    persona: {
+      typeSafety: "Purista de tipos",
+      testing: "Campeão de testes",
+      componentSize: "Minimalista de componentes",
+      lintDiscipline: "Perfeccionista do lint",
+      tooling: "Pro do tooling",
+    },
+    personaRising: "Desafiante em ascensão",
+    rankLine: (top, count) => `TOP ${top}% de ${count} projetos frontend open source populares avaliados`,
+    potential: (score, fixes) => `Meta: ${score} / 100 com ${fixes} ${fixes === 1 ? "correção" : "correções"}`,
+    nothingLeft: "Nada a corrigir",
+    cta: "Quanto você tira?",
+    delta: (diff, from, to) => `${diff > 0 ? "+" : ""}${diff} desde a última vez (${from} → ${to})`,
+    shareText: (p) =>
+      [
+        `Meu frontend scorecard: ${p.score}/100${p.top !== null ? ` · TOP ${p.top}% de ${p.count} projetos frontend open source populares avaliados` : " contra os 5 melhores apps frontend open source"} #FrontendScorecard`,
+        `${p.persona}.${p.quickWin ? ` Ganho mais rápido: ${p.quickWin.title} (+${p.quickWin.gain}). Meta: ${p.potential}/100.` : " Nada a corrigir."}`,
+        "",
+        p.nominees.length ? `${p.nominees.join(" ")} quanto vocês tiram? 48 horas para superar minha pontuação.` : "Quanto você tira? 48 horas para superar minha pontuação.",
+        "npx frontend-scorecard --challenge",
+      ].join("\n"),
+    shareTitle: "Pronto para postar:",
+    shareX: "Postar no X:",
+    shareLinkedIn: "Postar no LinkedIn:",
+    attach: (file) => `Anexe a imagem você mesmo: ${file}`,
+    linkTip: "Dica: não coloque links no post (X e LinkedIn mostram esses posts para menos gente). Coloque o link do GitHub numa resposta.",
+  },
+
   ask: {
     question: "Quer um relatório para compartilhar?",
     pdf: "Relatório PDF",
@@ -252,6 +282,8 @@ export const pt: Messages = {
   Opções
     --pdf              salvar também um relatório PDF para compartilhar
     --card             salvar também um card de imagem (PNG) para redes sociais
+    --challenge [@a,@b,@c]
+                       card competitivo + texto pronto para postar; indique até 3 pessoas
     -l, --lang <code>  idioma do relatório: ${langs} (padrão: en)
     -o, --out <pasta>  onde salvar os relatórios
                        (padrão: <projeto>/docs/frontend-scorecard, ou ./scorecards/<repo> para GitHub)
@@ -268,6 +300,7 @@ export const pt: Messages = {
     npx frontend-scorecard
     npx frontend-scorecard --pdf --lang pt
     npx frontend-scorecard --card
+    npx frontend-scorecard --challenge @ali,@ayse,@mehmet
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf

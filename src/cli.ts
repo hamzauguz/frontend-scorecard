@@ -19,6 +19,7 @@ import type { Metrics, ReferenceProfile, Scorecard, StackInfo } from "./types.js
  * Command design (kept deliberately small):
  *   frontend-scorecard [project]    project = folder | GitHub URL | owner/repo
  *   --pdf, --card, -l/--lang, -o/--out <dir>, --json    everyday options
+ *   --challenge [@a,@b,@c]                              competitive portrait card + ready-to-post text
  *   --app, --no-animation, --force                       occasional options
  * Markdown is always saved (except with --json); --pdf / --card add a PDF / PNG next to it.
  * In an interactive terminal the user is asked once whether they want the PDF or the card too.
@@ -27,6 +28,8 @@ import type { Metrics, ReferenceProfile, Scorecard, StackInfo } from "./types.js
 interface Options {
   pdf: boolean;
   card: boolean;
+  /** true, or the nominees ("@ali,@ayse"). */
+  challenge?: boolean | string;
   lang?: string;
   out?: string;
   json: boolean;
@@ -74,6 +77,24 @@ async function save(t: Messages, outDir: string, report: Report, kinds: { md?: b
     saved.push(file);
   }
   for (const file of saved) console.log(`  ${pc.green("→")} ${t.cli.saved} ${pc.bold(path.relative(process.cwd(), file) || file)}`);
+}
+
+/** --challenge: the portrait card, the ready-to-post text and links that open X / LinkedIn with it filled in. */
+async function challenge(t: Messages, outDir: string, report: Report, nomineesArg: string | undefined): Promise<void> {
+  const { buildChallenge, parseNominees, readPrevious, renderChallenge, shareLinks } = await import("./report/challenge.js");
+  await mkdir(outDir, { recursive: true });
+  const { loadPool } = await import("./score/profile.js");
+  const ch = buildChallenge(report.card, report.profile, report.projectName, parseNominees(nomineesArg), await readPrevious(outDir), await loadPool());
+  const { png, txt, text } = await renderChallenge(report.card, report.metrics, ch, report.projectName, outDir, t, report.profile);
+  const rel = (f: string) => path.relative(process.cwd(), f) || f;
+  for (const file of [png, txt]) console.log(`  ${pc.green("→")} ${t.cli.saved} ${pc.bold(rel(file))}`);
+  const links = shareLinks(text);
+  console.log(`\n  ${pc.bold(t.challenge.shareTitle)}\n`);
+  console.log(text.split("\n").map((l) => `    ${l}`).join("\n"));
+  console.log(`\n  ${t.challenge.shareX}\n    ${pc.cyan(links.x)}`);
+  console.log(`  ${t.challenge.shareLinkedIn}\n    ${pc.cyan(links.linkedin)}`);
+  console.log(`\n  ${pc.dim(t.challenge.attach(rel(png)))}`);
+  console.log(`  ${pc.dim(t.challenge.linkTip)}`);
 }
 
 const interactive = () => Boolean(process.stdin.isTTY && process.stdout.isTTY) && !process.env["CI"];
@@ -149,7 +170,12 @@ async function run(projectArg: string | undefined, opts: Options): Promise<numbe
     await save(t, outDir, report, { md: true, pdf: opts.pdf, card: opts.card });
     if (repo && repo.otherApps.length) console.log(pc.dim(`\n  ${t.cli.otherApps(repo.otherApps.slice(0, 4).join(", "))}`));
 
-    if (interactive() && !(opts.pdf && opts.card)) {
+    if (opts.challenge) await challenge(t, outDir, report, typeof opts.challenge === "string" ? opts.challenge : undefined);
+
+    // With --challenge the user already picked what to share: no extra question, no tip.
+    if (opts.challenge) {
+      // nothing to ask
+    } else if (interactive() && !(opts.pdf && opts.card)) {
       console.log("");
       const { askExtras } = await import("./report/ask.js");
       const wanted = await askExtras(t, { pdf: opts.pdf, card: opts.card });
@@ -175,6 +201,7 @@ const program = new Command()
   .argument("[project]")
   .option("--pdf", "", false)
   .option("--card", "", false)
+  .option("--challenge [nominees]")
   .option("-l, --lang <code>")
   .option("-o, --out <dir>")
   .option("--json", "", false)
@@ -185,6 +212,11 @@ const program = new Command()
   .addOption(new Option("--ai").hideHelp())
   .showSuggestionAfterError(true)
   .action(async (project: string | undefined, opts: Options) => {
+    // "--challenge apps/web": the value is the project, not nominees (nominees start with @).
+    if (typeof opts.challenge === "string" && !opts.challenge.trim().startsWith("@")) {
+      if (project === undefined) project = opts.challenge;
+      opts.challenge = true;
+    }
     process.exitCode = await run(project, opts);
   });
 

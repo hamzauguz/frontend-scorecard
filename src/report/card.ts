@@ -92,7 +92,7 @@ export function cardSvg(card: Scorecard, metrics: Metrics, profile: ReferencePro
 let wasmReady: Promise<void> | null = null;
 
 /** SVG → PNG with resvg (WebAssembly: no native binaries). Loaded only when a card is made. */
-async function toPng(svg: string): Promise<Uint8Array> {
+export async function toPng(svg: string, width: number = CARD.width): Promise<Uint8Array> {
   const { initWasm, Resvg } = await import("@resvg/resvg-wasm");
   if (!wasmReady) {
     const wasm = createRequire(import.meta.url).resolve("@resvg/resvg-wasm/index_bg.wasm");
@@ -104,7 +104,7 @@ async function toPng(svg: string): Promise<Uint8Array> {
     ["Inter-Regular.ttf", "Inter-Bold.ttf", "Inter-ExtraBold.ttf"].map(async (f) => new Uint8Array(await readFile(assetPath("fonts", f)))),
   );
   const resvg = new Resvg(svg, {
-    fitTo: { mode: "width", value: CARD.width },
+    fitTo: { mode: "width", value: width },
     font: { fontBuffers: fonts, loadSystemFonts: false, defaultFontFamily: "Inter" },
   });
   return resvg.render().asPng();

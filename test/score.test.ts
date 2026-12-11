@@ -177,3 +177,33 @@ describe("all languages", async () => {
     }
   });
 });
+
+describe("challenge", () => {
+  test("parses nominees: at most 3, @ added, junk dropped", async () => {
+    const { parseNominees } = await import("../src/report/challenge.js");
+    expect(parseNominees("ali, @ayse  @@mehmet,@zeynep")).toEqual(["@ali", "@ayse", "@mehmet"]);
+    expect(parseNominees("@a b!")).toEqual(["@a"]);
+  });
+
+  test("percentile counts only strictly lower scores and never rounds up", async () => {
+    const { percentileOf } = await import("../src/score/profile.js");
+    const pool = { id: "t", version: 1, generatedAt: "", method: "", count: 3, scores: [40, 70, 90], repos: [] };
+    expect(percentileOf(70, pool)).toBe(33);
+    expect(percentileOf(95, pool)).toBe(100);
+    expect(percentileOf(10, pool)).toBe(0);
+  });
+
+  test("the pool size is shown rounded down", async () => {
+    const { poolLabel } = await import("../src/report/challenge.js");
+    expect([119, 100, 250, 87].map(poolLabel)).toEqual(["100+", "100+", "200+", "87"]);
+  });
+
+  test("the share text leads with the top percentage and keeps nominees", async () => {
+    const { tr } = await import("../src/i18n/tr.js");
+    const text = tr.challenge.shareText({ score: 70, grade: "B", persona: "Tip Güvenliği Ustası", top: 43, count: "100+", quickWin: { title: "İlk testlerini yaz", gain: 25 }, potential: 88, fixes: 3, nominees: ["@ali"] });
+    expect(text.split("\n")[0]).toContain("100+ popüler açık kaynak frontend projesi arasında ilk %43");
+    expect(text).toContain("@ali sen kaç alırsın?");
+    expect(text).toContain("Hedefim: 88/100");
+    expect(text).not.toContain("Sıra sende");
+  });
+});
