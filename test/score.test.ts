@@ -193,10 +193,10 @@ describe("challenge", () => {
     expect(percentileOf(10, pool)).toBe(0);
   });
 
-  test("the percentage shows only in the top quarter", async () => {
+  test("the percentage shows only in the top third", async () => {
     const { brag } = await import("../src/report/challenge.js");
     const at = (top: number) => brag({ percentile: { pct: 100 - top, top, count: 119 } } as Parameters<typeof brag>[0]);
-    expect([at(1), at(25), at(26), at(43)]).toEqual([1, 25, null, null]);
+    expect([at(1), at(31), at(33), at(34), at(43)]).toEqual([1, 31, 33, null, null]);
   });
 
   test("--hide-name keeps the project name off the card", async () => {

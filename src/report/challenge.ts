@@ -126,9 +126,9 @@ export function buildChallenge(
 
 /**
  * Like "top 1%" in a year-in-review, the percentage shows only when it is something to brag about:
- * the top quarter. "Top 43%" reads as average, so below this line the card shows the score alone.
+ * the top third. "Top 43%" reads as average, so below this line the card shows the score alone.
  */
-export const BRAG_LIMIT = 25;
+export const BRAG_LIMIT = 33;
 
 export function brag(ch: Challenge): number | null {
   return ch.percentile && ch.percentile.top <= BRAG_LIMIT ? ch.percentile.top : null;
