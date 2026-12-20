@@ -200,9 +200,30 @@ npx frontend-scorecard -o reports/december --pdf
 npx frontend-scorecard --json > score.json                 # the full result as JSON
 npx frontend-scorecard --json | jq '.scorecard.overall'    # just the total score
 npx frontend-scorecard --no-animation                      # without the step-by-step progress
+npx frontend-scorecard --fail-under 70                     # exit code 1 if the score is below 70
+npx frontend-scorecard --fail-under B                      # same, using a grade (A-F, any case)
 ```
 
-`--json` saves no files and asks nothing. In CI, the animation and the question are turned off automatically.
+`--json` saves no files and asks nothing. In CI, the animation and the question are turned off automatically. With `--fail-under`, the report is still printed and saved as usual; when combined with `--json`, the JSON output on stdout stays unchanged and the failure line is written to stderr so `jq` keeps working. Exit codes: `0` = passed, `1` = score below the limit, `2` = invalid option or other error.
+
+```yaml
+name: Frontend Scorecard
+on: [pull_request]
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npx frontend-scorecard --fail-under B
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-scorecard
+          path: docs/frontend-scorecard/scorecard.md
+```
 
 **Make a language permanent**
 
@@ -220,6 +241,7 @@ npx frontend-scorecard              # always in German from now on
 | `-l, --lang <code>` | Report language: `en`, `tr`, `de`, `es`, `pt`, `fr` (default: `en`) |
 | `-o, --out <dir>` | Where to save reports (default: `docs/frontend-scorecard/` in your project, `scorecards/<repo>/` for GitHub) |
 | `--json` | Print the result as JSON for scripts and save nothing |
+| `--fail-under <n\|A-F>` | Exit with code 1 if the score is below `n` (or the grade), for CI |
 | `--app <folder>` | Pick the app inside a monorepo, e.g. `apps/web` |
 | `--no-animation` | Skip the step-by-step progress and show the result at once (automatic in CI) |
 | `--force` | Score the folder even if no React or Next.js app is found |

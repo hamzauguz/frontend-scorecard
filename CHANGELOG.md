@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `--fail-under <score|A-F>`: exit with code 1 when the score is below the limit (CI gate); `--json` output is unchanged; invalid values exit with code 2.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added

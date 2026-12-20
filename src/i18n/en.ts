@@ -288,6 +288,7 @@ export const en: Messages = {
     -o, --out <dir>    where to save reports
                        (default: <project>/docs/frontend-scorecard, or ./scorecards/<repo> for GitHub)
     --json             print the result as JSON for scripts and save nothing
+    --fail-under <n|A-F>   exit with code 1 if the score is below n (or the grade), for CI
 
   More options
     --app <folder>     pick the app inside a monorepo, e.g. apps/web
@@ -304,6 +305,8 @@ export const en: Messages = {
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf
+    npx frontend-scorecard --fail-under 70
+    npx frontend-scorecard --json --fail-under B
 
   Your code never leaves your machine. GitHub repos are downloaded, scored locally and deleted.
 `,
@@ -318,6 +321,8 @@ export const en: Messages = {
       "Use a folder (apps/web), a GitHub link (https://github.com/owner/repo) or owner/repo.",
     ],
     badLang: (input, langs) => `Unknown language "${input}". Available: ${langs}.`,
+    badFailUnder: (input) => `Invalid --fail-under value "${input}". Use a number from 0 to 100 or a grade A-F.`,
+    belowThreshold: (score, required, gradeNow, gradeNeeded) => `Score ${Math.round(score)} is below the required ${num(required)} (grade ${gradeNow}, need ${gradeNeeded}).`,
     saved: "Saved:",
     tipExtras: "Tip: add --pdf for a shareable report, or --card for an image card.",
     otherApps: (apps) => `Other apps in this repo: ${apps}. Score one with --app <folder>.`,

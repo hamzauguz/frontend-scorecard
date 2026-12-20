@@ -5,6 +5,7 @@ import pc from "picocolors";
 import { detectStack } from "./detect/index.js";
 import { type FetchedRepo, GitHubError, fetchGitHub, toolingDirs } from "./github.js";
 import { type Lang, type Messages, SUPPORTED_LANGS, messages, parseLang } from "./i18n/index.js";
+import type { Grade } from "./i18n/types.js";
 import { VERSION } from "./meta.js";
 import { analyze } from "./metrics/index.js";
 import { renderMarkdown } from "./report/markdown.js";
@@ -13,12 +14,14 @@ import { renderTerminal } from "./report/terminal.js";
 import { scoreProject } from "./score/index.js";
 import { loadProfile } from "./score/profile.js";
 import { repoLabel, resolveTarget } from "./target.js";
+import { neededGrade, parseThreshold } from "./threshold.js";
 import type { Metrics, ReferenceProfile, Scorecard, StackInfo } from "./types.js";
 
 /**
  * Command design (kept deliberately small):
  *   frontend-scorecard [project]    project = folder | GitHub URL | owner/repo
  *   --pdf, --card, -l/--lang, -o/--out <dir>, --json    everyday options
+ *   --fail-under <score|grade>                          CI gate (exit 1 if below)
  *   --challenge [@a,@b,@c]                              competitive square card + ready-to-post text
  *   --hide-name                                         keep the project name off the challenge card
  *   --app, --no-animation, --force                       occasional options
@@ -36,6 +39,7 @@ interface Options {
   lang?: string;
   out?: string;
   json: boolean;
+  failUnder?: string;
   app?: string;
   animation: boolean;
   force: boolean;
@@ -108,6 +112,13 @@ async function run(projectArg: string | undefined, opts: Options): Promise<numbe
   const t = messages(lang);
   const animate = !opts.json && shouldAnimate(opts.animation);
 
+  let threshold: { score: number; grade?: Grade } | null = null;
+  if (opts.failUnder !== undefined) {
+    const parsed = parseThreshold(opts.failUnder);
+    if (!parsed.ok) return fail([t.cli.badFailUnder(opts.failUnder)]);
+    threshold = parsed;
+  }
+
   const target = resolveTarget(projectArg);
   if (target.kind === "invalid") return fail(t.cli.invalidTarget(target.input));
 
@@ -152,10 +163,15 @@ async function run(projectArg: string | undefined, opts: Options): Promise<numbe
     ]);
     if (metrics.sourceFiles === 0) return fail([t.cli.noSource(dir)]);
     const card = scoreProject(metrics, hotspots, profile);
+    const failed = threshold !== null && card.overall < threshold.score;
+    const failureLine = failed && threshold !== null
+      ? t.cli.belowThreshold(card.overall, threshold.score, card.grade, threshold.grade ?? neededGrade(threshold.score))
+      : null;
 
     if (opts.json) {
       console.log(JSON.stringify({ version: VERSION, project: projectName, stack, metrics, hotspots, scorecard: card }, null, 2));
-      return 0;
+      if (failureLine) console.error(failureLine);
+      return failed ? 1 : 0;
     }
 
     const steps = buildSteps(card, metrics, stack, profile, t);
@@ -187,7 +203,8 @@ async function run(projectArg: string | undefined, opts: Options): Promise<numbe
       console.log(pc.dim(`\n  ${t.cli.tipExtras}`));
     }
     console.log("");
-    return 0;
+    if (failureLine) console.error(`  ${pc.red(failureLine)}`);
+    return failed ? 1 : 0;
   } finally {
     await repo?.cleanup();
   }
@@ -209,6 +226,7 @@ const program = new Command()
   .option("-l, --lang <code>")
   .option("-o, --out <dir>")
   .option("--json", "", false)
+  .option("--fail-under <score>")
   .option("--app <folder>")
   .option("--no-animation")
   .option("--force", "", false)

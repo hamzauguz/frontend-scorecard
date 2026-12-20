@@ -1,3 +1,4 @@
+import type { Grade } from "../i18n/types.js";
 import type { DimensionId, DimensionScore, Fix, Hotspots, Metrics, ReferenceProfile, Scorecard } from "../types.js";
 
 /**
@@ -93,12 +94,23 @@ export function overallScore(dims: Record<DimensionId, number>): number {
   return (Object.keys(DIMENSIONS) as DimensionId[]).reduce((sum, id) => sum + DIMENSIONS[id].weight * dims[id], 0);
 }
 
-export function grade(score: number): string {
-  if (score >= 85) return "A";
-  if (score >= 70) return "B";
-  if (score >= 55) return "C";
-  if (score >= 40) return "D";
+export const GRADE_THRESHOLDS = [
+  ["A", 85],
+  ["B", 70],
+  ["C", 55],
+  ["D", 40],
+] as const satisfies readonly (readonly [Grade, number])[];
+
+export function grade(score: number): Grade {
+  for (const [letter, min] of GRADE_THRESHOLDS) {
+    if (score >= min) return letter;
+  }
   return "F";
+}
+
+export function gradeMinimum(g: Grade): number {
+  const entry = GRADE_THRESHOLDS.find(([letter]) => letter === g);
+  return entry ? entry[1] : 0;
 }
 
 

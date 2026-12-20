@@ -196,9 +196,11 @@ npx frontend-scorecard -o reports/december --pdf
 npx frontend-scorecard --json > score.json                 # 完整结果（JSON）
 npx frontend-scorecard --json | jq '.scorecard.overall'    # 只取总分
 npx frontend-scorecard --no-animation                      # 不显示逐步进度
+npx frontend-scorecard --fail-under 70                     # 分数低于 70 时以退出码 1 退出
+npx frontend-scorecard --fail-under B                      # 同上，使用等级（A-F，不区分大小写）
 ```
 
-`--json` 不保存任何文件，也不会提问。在 CI 中，动画和提问会自动关闭。
+`--json` 不保存任何文件，也不会提问。在 CI 中，动画和提问会自动关闭。使用 `--fail-under` 时，报告仍会正常输出和保存；与 `--json` 联用时，stdout 的 JSON 输出保持不变，失败信息输出到 stderr。退出码：`0` = 通过，`1` = 分数低于要求，`2` = 参数无效或其他错误。
 
 ### 全部选项
 
@@ -209,6 +211,7 @@ npx frontend-scorecard --no-animation                      # 不显示逐步进�
 | `-l, --lang <code>` | 报告语言：`en`、`tr`、`de`、`es`、`pt`、`fr`（默认：`en`） |
 | `-o, --out <dir>` | 报告保存位置（默认：项目中的 `docs/frontend-scorecard/`，GitHub 仓库为 `scorecards/<repo>/`） |
 | `--json` | 以 JSON 输出结果供脚本使用，不保存任何文件 |
+| `--fail-under <n\|A-F>` | 用于 CI：当分数低于 `n`（或对应等级）时以退出码 1 退出 |
 | `--app <folder>` | 选择 monorepo 中的应用，例如 `apps/web` |
 | `--no-animation` | 跳过逐步进度，直接显示结果（CI 中自动生效） |
 | `--force` | 即使没找到 React 或 Next.js 应用也给文件夹打分 |
