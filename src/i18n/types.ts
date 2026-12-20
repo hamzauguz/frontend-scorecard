@@ -182,6 +182,8 @@ export interface Messages {
     noSource: (dir: string) => string;
     invalidTarget: (input: string) => string[];
     badLang: (input: string, langs: string) => string;
+    badFailUnder: (input: string) => string;
+    belowThreshold: (score: number, required: number, gradeNow: string, gradeNeeded: string) => string;
     saved: string;
     tipExtras: string;
     otherApps: (apps: string) => string;

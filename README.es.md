@@ -200,9 +200,11 @@ npx frontend-scorecard -o informes/diciembre --pdf
 npx frontend-scorecard --json > puntuacion.json             # el resultado completo en JSON
 npx frontend-scorecard --json | jq '.scorecard.overall'    # solo la puntuación total
 npx frontend-scorecard --no-animation                      # sin el progreso paso a paso
+npx frontend-scorecard --fail-under 70                     # código de salida 1 si la puntuación es menor que 70
+npx frontend-scorecard --fail-under B                      # lo mismo con una nota (A-F, mayúsculas o minúsculas)
 ```
 
-`--json` no guarda archivos ni pregunta nada. En CI, la animación y la pregunta se desactivan solas.
+`--json` no guarda archivos ni pregunta nada. En CI, la animación y la pregunta se desactivan solas. Con `--fail-under`, el informe se sigue mostrando y guardando; con `--json`, la salida JSON en stdout no cambia y el aviso de fallo va a stderr. Códigos de salida: `0` = aprobado, `1` = puntuación por debajo del límite, `2` = opción no válida u otro error.
 
 **Fijar un idioma**
 
@@ -220,6 +222,7 @@ npx frontend-scorecard              # a partir de ahora, siempre en español
 | `-l, --lang <code>` | Idioma del informe: `en`, `tr`, `de`, `es`, `pt`, `fr` (por defecto: `en`) |
 | `-o, --out <dir>` | Dónde guardar los informes (por defecto: `docs/frontend-scorecard/` en tu proyecto, `scorecards/<repo>/` para GitHub) |
 | `--json` | Muestra el resultado en JSON para scripts, sin guardar nada |
+| `--fail-under <n\|A-F>` | Sale con código 1 si la puntuación es menor que `n` (o la nota), para CI |
 | `--app <carpeta>` | Elige la app dentro de un monorepo, p. ej. `apps/web` |
 | `--no-animation` | Omite el progreso paso a paso y muestra el resultado al instante (automático en CI) |
 | `--force` | Puntúa la carpeta aunque no se encuentre una app React o Next.js |

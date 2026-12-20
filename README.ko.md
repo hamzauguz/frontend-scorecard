@@ -196,9 +196,11 @@ npx frontend-scorecard -o reports/december --pdf
 npx frontend-scorecard --json > score.json                 # 전체 결과를 JSON으로
 npx frontend-scorecard --json | jq '.scorecard.overall'    # 총점만
 npx frontend-scorecard --no-animation                      # 단계별 진행 표시 없이
+npx frontend-scorecard --fail-under 70                     # 점수가 70 미만이면 종료 코드 1
+npx frontend-scorecard --fail-under B                      # 등급으로 지정 (A-F, 대소문자 무관)
 ```
 
-`--json`은 파일을 저장하지 않고 아무것도 묻지 않습니다. CI에서는 애니메이션과 질문이 자동으로 꺼집니다.
+`--json`은 파일을 저장하지 않고 아무것도 묻지 않습니다. CI에서는 애니메이션과 질문이 자동으로 꺼집니다. `--fail-under`를 사용해도 리포트 출력과 저장은 그대로 유지되며, `--json`과 함께 쓸 때 stdout의 JSON은 변하지 않고 실패 메시지는 stderr로 출력됩니다. 종료 코드: `0` = 통과, `1` = 기준 미달, `2` = 잘못된 옵션 또는 오류.
 
 ### 전체 옵션
 
@@ -209,6 +211,7 @@ npx frontend-scorecard --no-animation                      # 단계별 진행 �
 | `-l, --lang <code>` | 리포트 언어: `en`, `tr`, `de`, `es`, `pt`, `fr` (기본값: `en`) |
 | `-o, --out <dir>` | 리포트 저장 위치 (기본값: 프로젝트의 `docs/frontend-scorecard/`, GitHub는 `scorecards/<repo>/`) |
 | `--json` | 스크립트용 JSON으로 결과를 출력하고 아무것도 저장하지 않음 |
+| `--fail-under <n\|A-F>` | CI용: 점수가 `n`(또는 등급) 미만이면 종료 코드 1로 종료 |
 | `--app <folder>` | monorepo 안의 앱 선택, 예: `apps/web` |
 | `--no-animation` | 단계별 진행을 건너뛰고 바로 결과 표시 (CI에서는 자동) |
 | `--force` | React나 Next.js 앱을 찾지 못해도 폴더를 채점 |

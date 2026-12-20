@@ -73,7 +73,7 @@ Rates span orders of magnitude, so a log scale is fairer than a linear one. Base
 
 **Overall** = weighted sum of the five dimensions.
 
-**Grades:** A ≥ 85 · B ≥ 70 · C ≥ 55 · D ≥ 40 · F < 40.
+**Grades:** A ≥ 85 · B ≥ 70 · C ≥ 55 · D ≥ 40 · F < 40. The `--fail-under` CLI option accepts these grades and maps each to its minimum score.
 
 If the `extends` chain of your tsconfig can't be resolved (for example, dependencies are not installed), strict mode is reported as unknown and is not penalised.
 

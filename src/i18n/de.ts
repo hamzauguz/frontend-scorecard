@@ -288,6 +288,7 @@ export const de: Messages = {
     -o, --out <ordner> wo die Berichte gespeichert werden
                        (Standard: <projekt>/docs/frontend-scorecard, bei GitHub ./scorecards/<repo>)
     --json             Ergebnis als JSON für Skripte ausgeben, nichts speichern
+    --fail-under <n|A-F>   mit Exit-Code 1 beenden, wenn der Score unter n (oder der Note) liegt, für CI
 
   Weitere Optionen
     --app <ordner>     die App in einem Monorepo wählen, z. B. apps/web
@@ -304,6 +305,8 @@ export const de: Messages = {
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf
+    npx frontend-scorecard --fail-under 70
+    npx frontend-scorecard --json --fail-under B
 
   Dein Code verlässt nie deinen Rechner. GitHub-Repos werden geladen, lokal bewertet und gelöscht.
 `,
@@ -318,6 +321,8 @@ export const de: Messages = {
       "Gib einen Ordner (apps/web), einen GitHub-Link (https://github.com/owner/repo) oder owner/repo an.",
     ],
     badLang: (input, langs) => `Unbekannte Sprache "${input}". Verfügbar: ${langs}.`,
+    badFailUnder: (input) => `Ungültiger Wert für --fail-under: "${input}". Verwende eine Zahl von 0 bis 100 oder eine Note A-F.`,
+    belowThreshold: (score, required, gradeNow, gradeNeeded) => `Score ${Math.round(score)} liegt unter dem erforderlichen Wert ${num(required)} (Note ${gradeNow}, benötigt ${gradeNeeded}).`,
     saved: "Gespeichert:",
     tipExtras: "Tipp: Mit --pdf gibt es einen Bericht zum Teilen, mit --card eine Bildkarte.",
     otherApps: (apps) => `Weitere Apps in diesem Repo: ${apps}. Mit --app <ordner> bewertest du eine davon.`,

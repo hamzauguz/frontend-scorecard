@@ -288,6 +288,7 @@ export const tr: Messages = {
     -o, --out <klasör> raporların kaydedileceği yer
                        (varsayılan: <proje>/docs/frontend-scorecard, GitHub için ./scorecards/<repo>)
     --json             sonucu scriptler için JSON olarak yazdır, dosya kaydetme
+    --fail-under <n|A-F>   CI için: skor n'in (veya notun) altındaysa çıkış kodu 1 ile çık
 
   Diğer seçenekler
     --app <klasör>     monorepoda puanlanacak uygulamayı seç, örneğin apps/web
@@ -304,6 +305,8 @@ export const tr: Messages = {
     npx frontend-scorecard apps/web
     npx frontend-scorecard https://github.com/calcom/cal.com
     npx frontend-scorecard calcom/cal.com --app apps/web --pdf
+    npx frontend-scorecard --fail-under 70
+    npx frontend-scorecard --json --fail-under B
 
   Kodun bilgisayarından çıkmaz. GitHub repoları indirilir, bilgisayarında puanlanır ve silinir.
 `,
@@ -318,6 +321,8 @@ export const tr: Messages = {
       "Bir klasör (apps/web), bir GitHub linki (https://github.com/sahip/repo) ya da sahip/repo yaz.",
     ],
     badLang: (input, langs) => `Bilinmeyen dil "${input}". Kullanılabilenler: ${langs}.`,
+    badFailUnder: (input) => `Geçersiz --fail-under değeri "${input}". 0 ile 100 arasında bir sayı ya da A-F arası bir not kullan.`,
+    belowThreshold: (score, required, gradeNow, gradeNeeded) => `Skor ${Math.round(score)}, gereken ${num(required)} değerinin altında (not ${gradeNow}, gereken ${gradeNeeded}).`,
     saved: "Kaydedildi:",
     tipExtras: "İpucu: paylaşılabilir bir rapor için --pdf, görsel kart için --card ekle.",
     otherApps: (apps) => `Bu repodaki diğer uygulamalar: ${apps}. Birini puanlamak için --app <klasör> kullan.`,

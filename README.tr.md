@@ -200,9 +200,11 @@ npx frontend-scorecard -o raporlar/aralik --pdf
 npx frontend-scorecard --json > skor.json                  # tüm sonuç JSON olarak
 npx frontend-scorecard --json | jq '.scorecard.overall'    # sadece toplam skor
 npx frontend-scorecard --no-animation                      # adım adım gösterim olmadan
+npx frontend-scorecard --fail-under 70                     # skor 70'in altındaysa çıkış kodu 1
+npx frontend-scorecard --fail-under B                      # aynısı harf notuyla (A-F, büyük/küçük harf fark etmez)
 ```
 
-`--json` hiçbir dosya kaydetmez ve hiçbir şey sormaz. CI ortamında animasyon ve soru zaten otomatik kapanır.
+`--json` hiçbir dosya kaydetmez ve hiçbir şey sormaz. CI ortamında animasyon ve soru zaten otomatik kapanır. `--fail-under` kullanıldığında rapor yine yazdırılır ve kaydedilir; `--json` ile stdout'taki JSON değişmez, hata satırı stderr'e yazılır. Çıkış kodları: `0` = geçti, `1` = skor sınırın altında, `2` = geçersiz seçenek veya başka hata.
 
 **Dili kalıcı yap**
 
@@ -220,6 +222,7 @@ npx frontend-scorecard              # artık her zaman Türkçe
 | `-l, --lang <kod>` | Rapor dili: `en`, `tr`, `de`, `es`, `pt`, `fr` (varsayılan: `en`) |
 | `-o, --out <klasör>` | Raporların kaydedileceği yer (varsayılan: projede `docs/frontend-scorecard/`, GitHub için `scorecards/<repo>/`) |
 | `--json` | Sonucu scriptler için JSON olarak yazdırır, dosya kaydetmez |
+| `--fail-under <n\|A-F>` | CI için: skor `n`'in (veya notun) altındaysa çıkış kodu 1 ile çıkar |
 | `--app <klasör>` | Monorepoda puanlanacak uygulamayı seçer, örneğin `apps/web` |
 | `--no-animation` | Adım adım gösterimi atlar, sonucu hemen verir (CI'da otomatik) |
 | `--force` | React ya da Next.js uygulaması bulunamasa da klasörü puanlar |
